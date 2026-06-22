@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Desafio Rio Sulense</title>
+<meta name="description" content="Teste seus conhecimentos sobre a Rio Sulense e seus produtos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BACKGROUND DECORATIVO -->
+<div class="bg-decor" aria-hidden="true">
+  <svg class="bg-icon icon-1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+  <svg class="bg-icon icon-2" viewBox="0 0 100 100"><rect x="30" y="10" width="40" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><line x1="30" y1="30" x2="70" y2="30" stroke="currentColor" stroke-width="3"/></svg>
+  <svg class="bg-icon icon-3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="6" fill="currentColor"/></svg>
+  <svg class="bg-icon icon-4" viewBox="0 0 100 100"><path d="M20 70 L20 30 Q20 15 35 15 L65 15 Q80 15 80 30 L80 70" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+</div>
+
+<!-- BOTÃO DE ÁUDIO GLOBAL -->
+<button id="audioToggle" class="audio-toggle" aria-label="Ativar ou desativar som" title="Som">
+  <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6a8 8 0 010 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <svg id="iconSoundOff" viewBox="0 0 24 24" fill="none" style="display:none"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
+<!-- BOTÃO OCULTO MODO ADMIN (canto inferior, discreto) -->
+<button id="adminTrigger" class="admin-trigger" aria-label="Modo administrador" title="."></button>
+
+<main id="app">
+
+  <!-- ===================== TELA INICIAL ===================== -->
+  <section id="screen-start" class="screen active">
+    <div class="start-card">
+      <img src="imagens/logo_orange.png" alt="Rio Sulense" class="start-logo">
+      <h1 class="start-title">DESAFIO<br><span>RIO SULENSE</span></h1>
+      <p class="start-subtitle">Teste seus conhecimentos sobre os produtos e o treinamento.</p>
+
+      <form id="formStart" class="start-form" autocomplete="off">
+        <div class="field">
+          <label for="inputNome">Nome</label>
+          <input type="text" id="inputNome" name="nome" placeholder="Seu nome completo" required maxlength="60">
+        </div>
+        <div class="field">
+          <label for="inputEmpresa">Empresa</label>
+          <input type="text" id="inputEmpresa" name="empresa" placeholder="Sua empresa" required maxlength="60">
+        </div>
+        <div class="field">
+          <label for="inputCidade">Cidade</label>
+          <input type="text" id="inputCidade" name="cidade" placeholder="Sua cidade" required maxlength="60">
+        </div>
+        <button type="submit" class="btn-primary btn-start">
+          <span>COMEÇAR DESAFIO</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <div class="start-footer">
+        <button id="btnShowRanking" class="link-btn">🏆 Ver ranking</button>
+        <span class="dot-sep">•</span>
+        <button id="btnShowQR" class="link-btn">📱 Acessar pelo celular</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TELA DO QUIZ ===================== -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-topbar">
+      <div class="quiz-player">
+        <span class="player-avatar" id="playerInitial">?</span>
+        <span class="player-name" id="playerName">—</span>
+      </div>
+      <div class="quiz-progress-wrap">
+        <span class="quiz-progress-label" id="progressLabel">Pergunta 1 de 20</span>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="quiz-score">
+        <span class="score-label">Pontos</span>
+        <span class="score-value" id="scoreValue">0</span>
+      </div>
+    </div>
+
+    <div class="quiz-body">
+      <div class="timer-wrap">
+        <svg class="timer-ring" viewBox="0 0 120 120">
+          <circle class="timer-ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle class="timer-ring-fg" id="timerRingFg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="timer-center">
+          <span id="timerValue">60</span>
+        </div>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <span class="question-tag" id="questionCategory">Categoria</span>
+        <h2 class="question-text" id="questionText">Carregando pergunta...</h2>
+        <div class="answers-grid" id="answersGrid"><!-- alternativas injetadas via JS --></div>
+        <div class="feedback-banner" id="feedbackBanner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TELA DE RESULTADO ===================== -->
+  <section id="screen-result" class="screen">
+    <div class="result-card">
+      <div class="result-medal" id="resultMedal">🏆</div>
+      <h2 class="result-classification" id="resultClassification">Lenda Rio Sulense</h2>
+      <p class="result-name" id="resultName">Nome do participante</p>
+      <p class="result-company" id="resultCompany">Empresa</p>
+
+      <div class="result-stats">
+        <div class="stat-box">
+          <span class="stat-value" id="statCorrect">0</span>
+          <span class="stat-label">Acertos</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="statWrong">0</span>
+          <span class="stat-label">Erros</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="statPercent">0%</span>
+          <span class="stat-label">Percentual</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="statTime">0:00</span>
+          <span class="stat-label">Tempo total</span>
+        </div>
+        <div class="stat-box stat-box-wide">
+          <span class="stat-value" id="statScore">0</span>
+          <span class="stat-label">Pontuação final</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="btnCertificate" class="btn-secondary" style="display:none">
+          🎓 GERAR CERTIFICADO PDF
+        </button>
+        <button id="btnSeeRanking" class="btn-outline">Ver ranking</button>
+        <button id="btnRestart" class="btn-primary">Tentar novamente</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MODAL: RANKING ===================== -->
+  <div id="modalRanking" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" data-close="modalRanking">×</button>
+      <h3 class="modal-title">🏆 Top 20 — Ranking</h3>
+      <div class="ranking-list" id="rankingList"></div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: QR CODE ===================== -->
+  <div id="modalQR" class="modal-overlay">
+    <div class="modal-box modal-box-narrow">
+      <button class="modal-close" data-close="modalQR">×</button>
+      <h3 class="modal-title">📱 Acesse pelo celular</h3>
+      <div class="qr-wrap" id="qrWrap"></div>
+      <p class="qr-hint">Aponte a câmera do celular para o QR Code</p>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: ADMIN ===================== -->
+  <div id="modalAdmin" class="modal-overlay">
+    <div class="modal-box modal-box-wide">
+      <button class="modal-close" data-close="modalAdmin">×</button>
+      <h3 class="modal-title">⚙️ Modo Administrador</h3>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="perguntas">Perguntas</button>
+        <button class="admin-tab" data-tab="importar">Importar CSV</button>
+        <button class="admin-tab" data-tab="resultados">Resultados</button>
+        <button class="admin-tab" data-tab="ranking">Ranking</button>
+      </div>
+
+      <div class="admin-panel active" id="panel-perguntas">
+        <p class="admin-info">Total de perguntas carregadas: <strong id="adminTotalPerguntas">0</strong></p>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminQuestionsTable">
+            <thead><tr><th>#</th><th>Pergunta</th><th>Categoria</th><th>Nível</th><th>Correta</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="panel-importar">
+        <p class="admin-info">Importe um novo arquivo <code>perguntas.csv</code> (formato: Pergunta;A;B;C;D;Correta;Explicação;Categoria;Nível)</p>
+        <input type="file" id="csvFileInput" accept=".csv" class="admin-file-input">
+        <p class="admin-hint" id="csvImportStatus"></p>
+      </div>
+
+      <div class="admin-panel" id="panel-resultados">
+        <p class="admin-info">Exporte todos os resultados de participantes registrados neste navegador.</p>
+        <button id="btnExportExcel" class="btn-secondary">⬇️ Baixar respostas em Excel (CSV)</button>
+      </div>
+
+      <div class="admin-panel" id="panel-ranking">
+        <p class="admin-info">Esta ação remove permanentemente o ranking salvo neste navegador.</p>
+        <button id="btnClearRanking" class="btn-danger">🗑️ Apagar ranking</button>
+        <p class="admin-hint" id="clearRankingStatus"></p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- CANVAS DE CONFETE -->
+<canvas id="confettiCanvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
