@@ -89,7 +89,7 @@ Dentro do painel é possível:
 - 60 segundos por pergunta, com cronômetro circular animado.
 - Aos últimos 10 segundos, o cronômetro fica vermelho e emite um aviso sonoro.
 - Tempo esgotado = resposta incorreta, avança automaticamente.
-- Pontuação: 100 pontos por acerto + bônus de velocidade de até 50 pontos.
+- Pontuação: **10 pontos por acerto** (sem bônus de velocidade).
 - Ao final, classificação conforme o percentual de acertos:
 
 | Percentual | Classificação |
@@ -144,7 +144,7 @@ duas funções específicas — todo o restante do quiz funciona 100% offline.
 | Cores da marca | Variáveis CSS no topo de `style.css` (`:root`) |
 | Tempo por pergunta | `CONFIG.timePerQuestion` em `script.js` |
 | Quantidade de perguntas por partida | `CONFIG.totalQuestions` em `script.js` |
-| Pontuação | `CONFIG.scoreCorrect` / `CONFIG.scoreMaxSpeedBonus` em `script.js` |
+| Pontuação por acerto | `CONFIG.scoreCorrect` em `script.js` |
 | Textos da tela inicial | `index.html`, seção `#screen-start` |
 | Logo | Substitua os arquivos em `imagens/logo_orange.png` e `logo_white.png` |
 

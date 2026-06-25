@@ -10,8 +10,8 @@ const CONFIG = {
   totalQuestions: 20,
   timePerQuestion: 60,      // segundos
   warningTime: 10,          // segundos restantes para alerta visual/sonoro
-  scoreCorrect: 100,
-  scoreMaxSpeedBonus: 50,
+  scoreCorrect: 10,
+  scoreMaxSpeedBonus: 0,
   feedbackDuration: 1000,   // ms exibindo certo/errado antes de avançar
   rankingMaxItems: 20,
   storageKeyRanking: 'rioQuizRanking',
@@ -372,13 +372,11 @@ function handleAnswer(selectedIndex, btnEl) {
   const q = state.quizQuestions[state.currentIndex];
   const selected = q.alternativas[selectedIndex];
   const isCorrect = !!selected.isCorrect;
-  const elapsed = (Date.now() - state.questionStartTime) / 1000;
 
   revealAnswers(q, btnEl, isCorrect);
 
   if (isCorrect) {
-    const speedBonus = Math.round(CONFIG.scoreMaxSpeedBonus * Math.max(0, (CONFIG.timePerQuestion - elapsed) / CONFIG.timePerQuestion));
-    const gained = CONFIG.scoreCorrect + speedBonus;
+    const gained = CONFIG.scoreCorrect;
     state.score += gained;
     state.correctCount += 1;
     Sound.correct();
